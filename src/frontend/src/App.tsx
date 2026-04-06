@@ -6,6 +6,7 @@ import {
   Award,
   Bath,
   BedDouble,
+  Car,
   ChevronRight,
   Facebook,
   Heart,
@@ -20,6 +21,7 @@ import {
   TrendingUp,
   Twitter,
   X,
+  Zap,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
@@ -29,6 +31,7 @@ const EMAIL = "info@HarmonyBarkerLuxury.com";
 const DOMAIN = "HarmonyBarkerLuxury.com";
 const ADDRESS = "4200 West Vinewood Blvd, West Vinewood, Los Santos, LS 90028";
 
+// ─── Featured Listings ────────────────────────────────────────────────────────
 const listings = [
   {
     id: 1,
@@ -71,6 +74,126 @@ const listings = [
   },
 ];
 
+// ─── GTA Mansions ─────────────────────────────────────────────────────────────
+const mansions = [
+  {
+    id: 1,
+    title: "The Rockford Grand Estate",
+    address: "1 Cougar Ave, Rockford Hills, LS",
+    price: "$22,000,000",
+    beds: 10,
+    baths: 14,
+    sqft: "24,000",
+    garage: 8,
+    tag: "Trophy Estate",
+    image: "/assets/generated/mansion-rockford-grand.dim_800x600.jpg",
+    description:
+      "The crown jewel of Rockford Hills. This palatial Mediterranean compound commands the ridgeline with 270-degree city views. Features an Olympic pool, private cinema, panic room, helipad, and a 8-car climate-controlled garage for your supercar collection.",
+    highlights: ["Private Helipad", "Panic Room", "Home Cinema", "Wine Cave"],
+  },
+  {
+    id: 2,
+    title: "Vinewood Hills Glass Fortress",
+    address: "Vinewood Hills Dr, Vinewood Hills, LS",
+    price: "$17,500,000",
+    beds: 8,
+    baths: 10,
+    sqft: "18,600",
+    garage: 6,
+    tag: "Ultra Modern",
+    image: "/assets/generated/mansion-vinewood-hills.dim_800x600.jpg",
+    description:
+      "A stunning all-glass contemporary fortress cantilevered over the Vinewood canyon. The entire south wall opens to an infinity deck with panoramic sunset views over the Pacific. Smart home automation, recording studio, and private gym.",
+    highlights: [
+      "Smart Home",
+      "Recording Studio",
+      "Infinity Deck",
+      "Canyon Views",
+    ],
+  },
+  {
+    id: 3,
+    title: "Chumash Pacific Mega-Compound",
+    address: "1 Pacific Coast Hwy, Chumash, LS",
+    price: "$31,000,000",
+    beds: 12,
+    baths: 16,
+    sqft: "32,500",
+    garage: 10,
+    tag: "Most Expensive",
+    image: "/assets/generated/mansion-chumash-beach.dim_800x600.jpg",
+    description:
+      "Los Santos' most exclusive beachfront compound. 300 feet of private Pacific Ocean frontage, guesthouse, beach volleyball court, a fleet garage for watercraft and supercars, and direct private beach access. Helipad capable of handling two choppers simultaneously.",
+    highlights: [
+      "300ft Beach Frontage",
+      "Guest House",
+      "Dual Helipad",
+      "Fleet Garage",
+    ],
+  },
+  {
+    id: 4,
+    title: "Downtown LS Sky Mansion",
+    address: "Penthouse 1, Alta Tower, Downtown LS",
+    price: "$14,800,000",
+    beds: 6,
+    baths: 8,
+    sqft: "11,200",
+    garage: 4,
+    tag: "Sky High",
+    image: "/assets/generated/mansion-downtown-penthouse.dim_800x600.jpg",
+    description:
+      "The ultimate urban power statement. This triple-level sky mansion occupies the top three floors of Alta Tower with a rooftop pool, private elevator, full-floor master suite, and 360-degree views of the Los Santos skyline. 24/7 security and concierge.",
+    highlights: [
+      "Rooftop Pool",
+      "Private Elevator",
+      "360° Views",
+      "24/7 Concierge",
+    ],
+  },
+  {
+    id: 5,
+    title: "Paleto Bay Country Estate",
+    address: "Paleto Forest Rd, Paleto Bay, LS",
+    price: "$9,500,000",
+    beds: 9,
+    baths: 11,
+    sqft: "19,800",
+    garage: 12,
+    tag: "Off-Grid Luxury",
+    image: "/assets/generated/mansion-paleto-ranch.dim_800x600.jpg",
+    description:
+      "A fortress disguised as a ranch. Set on 40 private acres with its own airstrip, equestrian stables, shooting range, and underground bunker with direct vehicle access. Self-sufficient with solar, a water system, and a full backup generator array.",
+    highlights: [
+      "Private Airstrip",
+      "Underground Bunker",
+      "40 Acres",
+      "Shooting Range",
+    ],
+  },
+  {
+    id: 6,
+    title: "West Vinewood Celebrity Compound",
+    address: "4200 Vinewood Park Dr, West Vinewood",
+    price: "$19,900,000",
+    beds: 11,
+    baths: 13,
+    sqft: "22,100",
+    garage: 7,
+    tag: "Celebrity Row",
+    image: "/assets/generated/mansion-west-vinewood.dim_800x600.jpg",
+    description:
+      "Where A-list meets architecture. This legendary gated compound on Celebrity Row features a Spanish Colonial Revival main house, two fully-equipped guest villas, an Olympic pool with grotto, private tennis court, and a dedicated paparazzi-proof perimeter.",
+    highlights: [
+      "Gated Compound",
+      "Guest Villas",
+      "Tennis Court",
+      "Pool Grotto",
+    ],
+  },
+];
+
+// ─── Testimonials ─────────────────────────────────────────────────────────────
 const testimonials = [
   {
     id: 1,
@@ -103,6 +226,7 @@ const stats = [
 ];
 
 const navLinks = [
+  { href: "#mansions", label: "Mansions" },
   { href: "#listings", label: "Listings" },
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
@@ -132,7 +256,6 @@ function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
         <div className="flex flex-col">
           <span className="font-serif text-xl font-bold tracking-wide text-foreground">
             Harmony Barker
@@ -142,7 +265,6 @@ function Header() {
           </span>
         </div>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <button
@@ -166,7 +288,6 @@ function Header() {
           {PHONE}
         </a>
 
-        {/* Mobile menu toggle */}
         <button
           type="button"
           data-ocid="nav.menu.toggle"
@@ -178,7 +299,6 @@ function Header() {
         </button>
       </div>
 
-      {/* Mobile Nav */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -229,7 +349,6 @@ function HeroSection() {
         backgroundPosition: "center",
       }}
     >
-      {/* Overlay */}
       <div className="absolute inset-0 bg-foreground/55" />
 
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
@@ -252,12 +371,12 @@ function HeroSection() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
-              data-ocid="hero.listings.primary_button"
+              data-ocid="hero.mansions.primary_button"
               size="lg"
-              onClick={() => handleScroll("#listings")}
+              onClick={() => handleScroll("#mansions")}
               className="bg-accent hover:bg-accent/90 text-accent-foreground font-sans uppercase tracking-widest text-sm px-10 rounded-none"
             >
-              View Properties
+              View Mansions
             </Button>
             <Button
               data-ocid="hero.contact.secondary_button"
@@ -272,7 +391,6 @@ function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Scroll cue */}
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50"
         animate={{ y: [0, 8, 0] }}
@@ -306,6 +424,237 @@ function StatsBar() {
           </motion.div>
         ))}
       </div>
+    </section>
+  );
+}
+
+// ─── MANSIONS SECTION ─────────────────────────────────────────────────────────
+function MansionsSection() {
+  const [selected, setSelected] = useState<(typeof mansions)[0] | null>(null);
+
+  return (
+    <section id="mansions" className="py-24 bg-foreground">
+      <div className="max-w-7xl mx-auto px-6">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-accent text-xs uppercase tracking-[0.4em] mb-3 font-sans">
+            Los Santos Exclusives
+          </p>
+          <h2 className="font-serif text-4xl md:text-6xl font-bold text-white">
+            GTA-Style Mansions
+          </h2>
+          <div className="flex items-center gap-3 justify-center my-6">
+            <div className="h-px w-12 bg-accent" />
+            <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <div className="h-px w-12 bg-accent" />
+          </div>
+          <p className="text-white/60 font-sans max-w-xl mx-auto">
+            The most outrageous, jaw-dropping estates in all of San Andreas.
+            These properties don&apos;t just say you&apos;ve made it — they
+            announce it.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {mansions.map((mansion, i) => (
+            <motion.article
+              key={mansion.id}
+              data-ocid={`mansions.item.${i + 1}`}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.6 }}
+              className="group bg-white/5 border border-white/10 overflow-hidden hover:border-accent/50 transition-all duration-300 cursor-pointer"
+              onClick={() => setSelected(mansion)}
+            >
+              <div className="relative overflow-hidden h-60">
+                <img
+                  src={mansion.image}
+                  alt={mansion.title}
+                  className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <Badge className="absolute top-4 left-4 bg-accent text-accent-foreground font-sans text-[10px] uppercase tracking-widest rounded-none px-3 py-1">
+                  {mansion.tag}
+                </Badge>
+                <div className="absolute bottom-4 left-4">
+                  <p className="font-serif text-2xl font-bold text-white">
+                    {mansion.price}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-6">
+                <h3 className="font-serif text-xl font-semibold text-white mb-1">
+                  {mansion.title}
+                </h3>
+                <p className="text-white/50 text-xs font-sans flex items-center gap-1 mb-4">
+                  <MapPin className="w-3 h-3" /> {mansion.address}
+                </p>
+
+                {/* Stats row */}
+                <div className="flex items-center gap-4 text-white/60 text-xs font-sans mb-4">
+                  <span className="flex items-center gap-1">
+                    <BedDouble className="w-3.5 h-3.5" /> {mansion.beds} Beds
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Bath className="w-3.5 h-3.5" /> {mansion.baths} Baths
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Car className="w-3.5 h-3.5" /> {mansion.garage} Cars
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <Maximize className="w-3.5 h-3.5" /> {mansion.sqft} sqft
+                  </span>
+                </div>
+
+                {/* Highlights */}
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {mansion.highlights.map((h) => (
+                    <span
+                      key={h}
+                      className="text-[10px] uppercase tracking-wider font-sans px-2 py-1 border border-accent/30 text-accent/80"
+                    >
+                      {h}
+                    </span>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  className="text-accent text-xs uppercase tracking-widest font-sans flex items-center gap-1 hover:gap-2 transition-all"
+                >
+                  View Details <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+
+      {/* Detail Modal */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            key="mansion-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+            onClick={() => setSelected(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.3 }}
+              className="bg-[#1a1a1a] border border-white/10 max-w-3xl w-full overflow-hidden max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="relative h-72">
+                <img
+                  src={selected.image}
+                  alt={selected.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                <button
+                  type="button"
+                  onClick={() => setSelected(null)}
+                  className="absolute top-4 right-4 w-9 h-9 bg-black/50 flex items-center justify-center text-white hover:bg-black/80 transition-colors"
+                  aria-label="Close"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+                <div className="absolute bottom-4 left-6">
+                  <Badge className="bg-accent text-accent-foreground font-sans text-[10px] uppercase tracking-widest rounded-none px-3 py-1 mb-2">
+                    {selected.tag}
+                  </Badge>
+                  <p className="font-serif text-3xl font-bold text-white">
+                    {selected.price}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-8">
+                <h2 className="font-serif text-3xl font-bold text-white mb-1">
+                  {selected.title}
+                </h2>
+                <p className="text-white/50 text-sm font-sans flex items-center gap-1 mb-6">
+                  <MapPin className="w-3.5 h-3.5" /> {selected.address}
+                </p>
+
+                <div className="grid grid-cols-4 gap-4 mb-6 border border-white/10 p-4">
+                  <div className="text-center">
+                    <BedDouble className="w-5 h-5 text-accent mx-auto mb-1" />
+                    <p className="font-serif text-xl text-white">
+                      {selected.beds}
+                    </p>
+                    <p className="text-white/40 text-xs font-sans">Bedrooms</p>
+                  </div>
+                  <div className="text-center">
+                    <Bath className="w-5 h-5 text-accent mx-auto mb-1" />
+                    <p className="font-serif text-xl text-white">
+                      {selected.baths}
+                    </p>
+                    <p className="text-white/40 text-xs font-sans">Bathrooms</p>
+                  </div>
+                  <div className="text-center">
+                    <Car className="w-5 h-5 text-accent mx-auto mb-1" />
+                    <p className="font-serif text-xl text-white">
+                      {selected.garage}
+                    </p>
+                    <p className="text-white/40 text-xs font-sans">
+                      Car Garage
+                    </p>
+                  </div>
+                  <div className="text-center">
+                    <Maximize className="w-5 h-5 text-accent mx-auto mb-1" />
+                    <p className="font-serif text-xl text-white">
+                      {selected.sqft}
+                    </p>
+                    <p className="text-white/40 text-xs font-sans">Sq Ft</p>
+                  </div>
+                </div>
+
+                <p className="text-white/70 font-sans leading-relaxed mb-6">
+                  {selected.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {selected.highlights.map((h) => (
+                    <span
+                      key={h}
+                      className="flex items-center gap-1.5 text-xs uppercase tracking-wider font-sans px-3 py-1.5 border border-accent/40 text-accent"
+                    >
+                      <Zap className="w-3 h-3" />
+                      {h}
+                    </span>
+                  ))}
+                </div>
+
+                <Button
+                  onClick={() => {
+                    setSelected(null);
+                    setTimeout(() => {
+                      document
+                        .querySelector("#contact")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }, 100);
+                  }}
+                  className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-sans uppercase tracking-widest text-sm rounded-none"
+                >
+                  Request Private Viewing
+                </Button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
@@ -604,7 +953,6 @@ function ContactSection() {
   return (
     <section id="contact" className="py-24 bg-secondary/30">
       <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16">
-        {/* Info */}
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -674,7 +1022,6 @@ function ContactSection() {
           </div>
         </motion.div>
 
-        {/* Form */}
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -807,7 +1154,6 @@ function Footer() {
     <footer className="bg-foreground py-16">
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* Brand */}
           <div>
             <h3 className="font-serif text-2xl font-bold text-white mb-2">
               Harmony Barker
@@ -837,7 +1183,6 @@ function Footer() {
             </div>
           </div>
 
-          {/* Contact */}
           <div>
             <h4 className="font-serif text-lg text-white mb-4">Contact</h4>
             <div className="space-y-3">
@@ -862,7 +1207,6 @@ function Footer() {
             </div>
           </div>
 
-          {/* Navigation */}
           <div>
             <h4 className="font-serif text-lg text-white mb-4">Navigation</h4>
             <nav className="space-y-2">
@@ -915,6 +1259,7 @@ export default function App() {
       <main>
         <HeroSection />
         <StatsBar />
+        <MansionsSection />
         <ListingsSection />
         <AboutSection />
         <ServicesSection />
