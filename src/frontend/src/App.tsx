@@ -42,7 +42,7 @@ const listings = [
     baths: 9,
     sqft: "12,400",
     tag: "Featured",
-    image: "/assets/generated/property-rockford-hills.dim_800x600.jpg",
+    image: "/assets/generated/gta-mansion-hero.dim_1200x700.jpg",
     description:
       "An architectural masterpiece perched atop Rockford Hills offering sweeping panoramic views. This ultra-modern estate features a resort-style pool, home cinema, wine cellar, and five-car garage.",
   },
@@ -86,7 +86,7 @@ const mansions = [
     sqft: "24,000",
     garage: 8,
     tag: "Trophy Estate",
-    image: "/assets/generated/mansion-rockford-grand.dim_800x600.jpg",
+    image: "/assets/generated/gta-mansion-hero.dim_1200x700.jpg",
     description:
       "The crown jewel of Rockford Hills. This palatial Mediterranean compound commands the ridgeline with 270-degree city views. Features an Olympic pool, private cinema, panic room, helipad, and a 8-car climate-controlled garage for your supercar collection.",
     highlights: ["Private Helipad", "Panic Room", "Home Cinema", "Wine Cave"],
@@ -229,6 +229,7 @@ const navLinks = [
   { href: "#mansions", label: "Mansions" },
   { href: "#listings", label: "Listings" },
   { href: "#about", label: "About" },
+  { href: "#team", label: "Team" },
   { href: "#services", label: "Services" },
   { href: "#testimonials", label: "Testimonials" },
   { href: "#contact", label: "Contact" },
@@ -344,7 +345,7 @@ function HeroSection() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       style={{
         backgroundImage:
-          "url('/assets/generated/hero-luxury-estate.dim_1600x900.jpg')",
+          "url('/assets/generated/gta-mansion-hero.dim_1200x700.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
@@ -749,7 +750,7 @@ function AboutSection() {
         >
           <div className="absolute -top-4 -left-4 w-full h-full border border-accent/30" />
           <img
-            src="/assets/generated/harmony-barker-portrait.dim_600x800.jpg"
+            src="/assets/generated/harmony-barker-portrait-v2.dim_600x800.png"
             alt="Harmony Barker"
             className="w-full max-w-md mx-auto object-cover shadow-luxury relative z-10"
           />
@@ -773,19 +774,19 @@ function AboutSection() {
             success.&rdquo;
           </p>
           <p className="text-muted-foreground font-sans leading-relaxed mb-4">
-            With over 18 years navigating Los Santos&apos; most exclusive
-            neighbourhoods, Harmony Barker has built a reputation as the
-            city&apos;s foremost luxury real estate advisor. From the winding
-            estates of Rockford Hills to the sun-drenched shores of Vespucci
-            Beach, she brings unrivalled market knowledge and a personal touch
-            to every transaction.
+            Born and raised in West Vinewood, Harmony Barker knows Los Santos
+            luxury real estate from the inside out. With over 18 years guiding
+            elite clientele through the city&apos;s most coveted addresses —
+            from gated Rockford Hills estates to cliff-top Vinewood Hills
+            retreats — she has become the name whispered among those who demand
+            the very best.
           </p>
           <p className="text-muted-foreground font-sans leading-relaxed mb-8">
-            A four-time recipient of the Los Santos Luxury Real Estate Award,
-            Harmony has facilitated over $2.4 billion in transactions while
-            maintaining a near-perfect client satisfaction record. Her
-            discretion, negotiation acumen, and deeply personal approach set her
-            apart in a competitive market.
+            A four-time Los Santos Luxury Real Estate Award winner and architect
+            of over $2.4 billion in closed transactions, Harmony combines
+            razor-sharp negotiation skills with a white-glove, deeply personal
+            service. For her clients, discretion is non-negotiable and results
+            are guaranteed.
           </p>
           <div className="grid grid-cols-2 gap-4">
             {[
@@ -805,6 +806,89 @@ function AboutSection() {
             ))}
           </div>
         </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function TeamSection() {
+  const team = [
+    {
+      name: "Harmony Barker",
+      title: "Lead Luxury Real Estate Agent",
+      image: "/assets/generated/harmony-barker-portrait-v2.dim_600x800.png",
+      bio: "West Vinewood's premier luxury real estate advisor. 18+ years, $2.4B+ in closed deals, and a client list that speaks for itself.",
+    },
+    {
+      name: "Michael De Santa",
+      title: "Business Partner & Senior Advisor",
+      image: "/assets/generated/michael-desanta-gta-character.dim_600x800.png",
+      bio: "Former Maze Bank executive turned real estate powerhouse. Michael brings Wall Street precision to every Los Santos transaction.",
+    },
+    {
+      name: "Francesca La Bomba",
+      title: "Lead Interior Designer",
+      image: "/assets/generated/francesca-labomba-portrait-v2.dim_600x800.png",
+      bio: "Los Santos' most sought-after interior designer, Francesca transforms luxury properties into breathtaking GTA-worthy living spaces.",
+    },
+  ];
+
+  return (
+    <section id="team" className="py-24 bg-background">
+      <div className="max-w-6xl mx-auto px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-14"
+        >
+          <p className="text-accent text-xs uppercase tracking-[0.4em] mb-3 font-sans">
+            The Professionals
+          </p>
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4">
+            Our Team
+          </h2>
+          <GoldDivider />
+          <p className="text-muted-foreground font-sans max-w-xl mx-auto">
+            Los Santos&apos; finest assembled under one roof — deal-makers,
+            advisors, and tastemakers.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {team.map((member, i) => (
+            <motion.div
+              key={member.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+              data-ocid={`team.item.${i + 1}`}
+              className="bg-card border border-border rounded-sm overflow-hidden group hover:border-accent/50 transition-colors duration-300"
+            >
+              <div className="relative overflow-hidden aspect-[3/4]">
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-xl font-bold text-foreground mb-1">
+                  {member.name}
+                </h3>
+                <p className="text-accent text-xs uppercase tracking-[0.25em] font-sans mb-3">
+                  {member.title}
+                </p>
+                <p className="text-muted-foreground font-sans text-sm leading-relaxed">
+                  {member.bio}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -1262,6 +1346,7 @@ export default function App() {
         <MansionsSection />
         <ListingsSection />
         <AboutSection />
+        <TeamSection />
         <ServicesSection />
         <TestimonialsSection />
         <ContactSection />
