@@ -27,7 +27,7 @@ import { useState } from "react";
 const PHONE = "323-555-0109";
 const EMAIL = "info@HarmonyBarkerLuxury.com";
 const DOMAIN = "HarmonyBarkerLuxury.com";
-const ADDRESS = "9500 Rockford Hills Blvd, Los Santos, LS 90210";
+const ADDRESS = "4200 West Vinewood Blvd, West Vinewood, Los Santos, LS 90028";
 
 const listings = [
   {
